@@ -1,5 +1,10 @@
 # Prueba de escáner QR (prototipo)
 
+> **¿Vas a implementar el escáner en la app?** Lee
+> [INSTRUCCIONES-IMPLEMENTACION.md](INSTRUCCIONES-IMPLEMENTACION.md). Los archivos listos para
+> copiar están en [`integracion/`](integracion/): el motor en `integracion/public/qr/` y el hook de React
+> de referencia en `integracion/referencia/`.
+
 Página independiente para comparar, en teléfonos reales, el escáner QR que usa hoy la app web de
 GPS Ubicaciones con uno nuevo basado en **zxing-wasm**. No inicia sesión, no llama a ninguna API y
 no guarda nada en el sistema real: solo lee el QR y muestra el VIN.
@@ -51,5 +56,6 @@ Estas pruebas no reemplazan la prueba con teléfonos reales.
 - `index.html`, `styles.css`, `app.js`: la página.
 - `worker.js`: decodificador zxing-wasm en segundo plano.
 - `vendor/`: librerías incluidas localmente (sin depender de CDN), con sus licencias.
+- `integracion/`: archivos para implementar el escáner en la app (ver INSTRUCCIONES-IMPLEMENTACION.md).
 
 Es un sitio estático: se publica con GitHub Pages sin compilar nada.
