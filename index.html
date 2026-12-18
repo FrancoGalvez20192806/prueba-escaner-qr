@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de escáner QR</title>
+<meta name="description" content="Prototipo para comparar el escáner QR actual (html5-qrcode) con uno nuevo (zxing-wasm) leyendo los QR de VIN en teléfonos reales.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Prueba de escáner QR</h1>
+  <p>Compara el escáner actual con el nuevo sobre los mismos vehículos. No guarda nada en el sistema real.</p>
+</header>
+
+<main>
+  <section id="scan">
+    <div class="seg" role="tablist" aria-label="Motor de lectura">
+      <button id="m-nuevo" role="tab" aria-selected="true">Nuevo · zxing-wasm</button>
+      <button id="m-actual" role="tab" aria-selected="false">Actual · html5-qrcode</button>
+    </div>
+
+    <div id="stage">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="overlay"></canvas>
+      <div id="guide" aria-hidden="true"></div>
+      <div id="h5reader"></div>
+      <div id="idle">
+        <button id="btn-start" class="primary">Abrir cámara</button>
+        <p>Safari pedirá permiso para usar la cámara.</p>
+      </div>
+      <div id="clock" hidden>0,0 s</div>
+    </div>
+
+    <div id="result" hidden>
+      <div class="vin" id="r-vin"></div>
+      <div class="meta" id="r-meta"></div>
+      <button id="btn-next" class="primary">Escanear siguiente</button>
+    </div>
+
+    <div class="row">
+      <label for="cond">Condición de esta lectura</label>
+      <select id="cond">
+        <option>Normal</option>
+        <option>Inclinado</option>
+        <option>Lejos (más de 50 cm)</option>
+        <option>Cerca (menos de 15 cm)</option>
+        <option>Poca luz</option>
+        <option>Reflejo / sol</option>
+      </select>
+    </div>
+    <button id="btn-fail" class="ghost" disabled>No pude leerlo (registrar fallo)</button>
+
+    <div id="tools">
+      <div class="row" id="row-cam" hidden>
+        <label for="cam">Cámara</label>
+        <select id="cam"></select>
+      </div>
+      <div class="row" id="row-zoom" hidden>
+        <label for="zoom">Zoom <span id="zoom-v"></span></label>
+        <input type="range" id="zoom">
+      </div>
+      <button id="btn-torch" class="ghost" hidden>Linterna</button>
+      <p class="small" id="caminfo"></p>
+    </div>
+    <p id="status" class="small" role="status"></p>
+  </section>
+
+  <section id="stats">
+    <h2>Resultados</h2>
+    <div id="summary"></div>
+    <div class="scroll"><table id="log"><thead><tr><th>#</th><th>Motor</th><th>Resultado</th><th>Seg.</th><th>VIN</th><th>Condición</th></tr></thead><tbody></tbody></table></div>
+    <div class="actions">
+      <button id="btn-copy" class="primary">Copiar CSV</button>
+      <button id="btn-dl" class="ghost">Descargar CSV</button>
+      <button id="btn-clear" class="ghost danger">Borrar resultados</button>
+    </div>
+    <textarea id="csv-fallback" hidden readonly></textarea>
+  </section>
+
+  <section id="photo">
+    <h2>Probar con una foto</h2>
+    <p>Elige una foto de un QR. Se intenta leer con los dos motores.</p>
+    <input type="file" id="file" accept="image/*">
+    <div id="photo-res"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="small">Prototipo de evaluación. zxing-wasm 3.1.9 (MIT) · html5-qrcode 2.3.8 (Apache-2.0), con la misma configuración que usa hoy la app.</p>
+</footer>
+
+<script src="vendor/html5-qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
